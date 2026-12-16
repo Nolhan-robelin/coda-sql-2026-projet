@@ -57,24 +57,27 @@ CREATE TABLE historique (
 -- Le vérificateur calcule les résultats attendus à partir d'elles.
 -- ---------------------------------------------------------------------
 -- CREATE VIEW v_cinema AS SELECT ... AS cinema FROM ...;
--- CREATE VIEW v_film   AS SELECT ... AS film, ... AS genre, ... AS duree_min FROM ...;
--- CREATE VIEW v_seance AS SELECT ... AS cinema, ... AS salle, ... AS film,
---                                ... AS debut, ... AS capacite,
---                                ... AS places_vendues, ... AS prix
---                         FROM ...;
+
+
 
 -- 3. Vues par entité (cinema, film, seance)
 CREATE VIEW v_cinema AS
     SELECT c.id_cinema AS cinema
-    FROM cinema c
+    FROM cinema 
     LEFT JOIN salle sa ON sa.id_cinema = c.id_cinema
     LEFT JOIN seance se ON se.id_salle = sa.id_salle;
+
+-- CREATE VIEW v_film   AS SELECT ... AS film, ... AS genre, ... AS duree_min FROM ...;
 
 CREATE VIEW v_film AS
     SELECT f.id_film AS film, f.genre AS genre, f.duree AS duree_min
     FROM film f
     LEFT JOIN seance se ON se.id_film = f.id_film;
 
+-- CREATE VIEW v_seance AS SELECT ... AS cinema, ... AS salle, ... AS film,
+--                                ... AS debut, ... AS capacite,
+--                                ... AS places_vendues, ... AS prix
+--                         FROM ...;
 CREATE VIEW v_seance AS
     SELECT f.id_film AS film, sa.id_salle AS salle, c.id_cinema AS cinema,
            se.date AS debut, sa.capacite AS capacite,
